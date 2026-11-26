@@ -12,7 +12,7 @@
         <span style="color:var(--cyan-accent)">BEST: <span id="dodgeBest">0.0</span>s</span>
     </div>
     <canvas id="dodgeCanvas" class="game-canvas" width="400" height="400" tabindex="0"></canvas>
-    <div class="game-hint">Click to play with <br>[ Arrow keys to move square inside box ]</div>
+    <div class="game-hint">Click to play with <br>[ Arrow keys or WASD to move square inside box ]</div>
 
     <div id="dodge-controls" class="mobile-controls disabled-controls">
         <div class="touch-row"><div class="touch-btn" ontouchstart="keys['ArrowUp']=true" ontouchend="keys['ArrowUp']=false">▲</div></div>
@@ -254,10 +254,10 @@ function runDodge() {
 
     spawnSansPattern();
 
-    if (keys["ArrowLeft"]) dPlayer.x -= dPlayer.speed;
-    if (keys["ArrowRight"]) dPlayer.x += dPlayer.speed;
-    if (keys["ArrowUp"]) dPlayer.y -= dPlayer.speed;
-    if (keys["ArrowDown"]) dPlayer.y += dPlayer.speed;
+    if (keys["ArrowLeft"] || keys["a"] || keys["A"]) dPlayer.x -= dPlayer.speed;
+    if (keys["ArrowRight"] || keys["d"] || keys["D"]) dPlayer.x += dPlayer.speed;
+    if (keys["ArrowUp"] || keys["w"] || keys["W"]) dPlayer.y -= dPlayer.speed;
+    if (keys["ArrowDown"] || keys["s"] || keys["S"]) dPlayer.y += dPlayer.speed;
 
     if (dPlayer.x < dodgeBox.x) dPlayer.x = dodgeBox.x;
     if (dPlayer.x > dodgeBox.x + dodgeBox.size - dPlayer.size) dPlayer.x = dodgeBox.x + dodgeBox.size - dPlayer.size;
